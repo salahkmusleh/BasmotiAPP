@@ -1,0 +1,86 @@
+﻿@model Restaurant.Areas.Admin.ViewModels.MasterItemMenuModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using Restaurant.Models
+
+@{
+    ViewData["Title"] = "Edit";
+
+    var categories = ViewBag.MasterCategoryMenuId as List<MasterCategoryMenus> ?? new List<MasterCategoryMenus>();
+}
+
+<h4>Edit Master Item Menu</h4>
+<hr />
+
+<nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a asp-action="Index">Index</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            Edit
+        </li>
+    </ol>
+</nav>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="MasterItemMenusId" />
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label asp-for="MasterCategoryMenuId" class="form-label">Category</label>
+                    <select asp-for="MasterCategoryMenuId" class="form-select"
+                            asp-items="@(new SelectList(categories, nameof(MasterCategoryMenus.MasterCategoryMenusId), nameof(MasterCategoryMenus.MasterCategoryMenusName)))">
+                        <option value="">-- Select Category --</option>
+                    </select>
+                    <span asp-validation-for="MasterCategoryMenuId" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="MasterItemMenuTitle" class="form-label"></label>
+                    <input asp-for="MasterItemMenuTitle" class="form-control" />
+                    <span asp-validation-for="MasterItemMenuTitle" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label asp-for="MasterItemMenuBreef" class="form-label"></label>
+                    <input asp-for="MasterItemMenuBreef" class="form-control" />
+                    <span asp-validation-for="MasterItemMenuBreef" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="MasterItemMenuDesc" class="form-label"></label>
+                    <input asp-for="MasterItemMenuDesc" class="form-control" />
+                    <span asp-validation-for="MasterItemMenuDesc" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label asp-for="MasterItemMenuPrice" class="form-label"></label>
+                    <input asp-for="MasterItemMenuPrice" class="form-control" />
+                    <span asp-validation-for="MasterItemMenuPrice" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="MasterItemMenuImageUrl" class="form-label"></label>
+                    <input asp-for="MasterItemMenuImageUrl" class="form-control" />
+                    <span asp-validation-for="MasterItemMenuImageUrl" class="text-danger"></span>
+                </div>
+            </div>
+
+         
+
+          
+
+            <div class="d-flex justify-content-start">
+                <input type="submit" value="Save" class="btn btn-primary me-2" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>

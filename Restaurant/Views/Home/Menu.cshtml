@@ -1,0 +1,205 @@
+﻿@{
+    ViewData["Title"] = "Menu";
+}
+<div class="product-menu-area pt-100 pb-70 gray-bg">
+    <div class="container">
+        <div class="section-title text-center mb-50">
+            <h2>Our Food Menu</h2>
+            <p> Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim nostrud exercitation ullamco laboris nisi.</p>
+        </div>
+        <div class="menu-tab-wrap mb-50">
+            <div class="menu-tab-list nav text-center">
+                <a class="active" href="#tab1" data-bs-toggle="tab">
+                    All item
+                </a>
+                <a href="#tab2" data-bs-toggle="tab">
+                    breakfast
+                </a>
+                <a href="#tab3" data-bs-toggle="tab">
+                    lunch
+                </a>
+                <a href="#tab4" data-bs-toggle="tab">
+                    dinner
+                </a>
+                <a href="#tab5" data-bs-toggle="tab">
+                    party
+                </a>
+                <a href="#tab6" data-bs-toggle="tab">
+                    coffee
+                </a>
+            </div>
+        </div>
+        <div class="tab-content jump">
+            <div id="tab1" class="tab-pane active">
+                <div class="row">
+                    @foreach (var item in Model.ListMasterItemMenus)
+                    {
+                        <div class="col-lg-6">
+                            <div class="single-menu-product mb-30">
+                                <div class="menu-product-img">
+                                    <img alt="" src="~/Admin/Images/@item.MasterItemMenuImageUrl">
+                                </div>
+                                <div class="menu-product-content">
+                                    <div class="menu-title-price">
+                                        <div class="menu-title">
+                                            <h4>
+                                                @Html.ActionLink(item.MasterItemMenuTitle, "ItemDetails", "Home", new { id = item.MasterItemMenusId }, null)
+                                            </h4>
+                                        </div>
+                                        <div class="menu-price">
+                                            <span>$@item.MasterItemMenuPrice</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div id="tab2" class="tab-pane">
+                <div class="row">
+                    @foreach (var item in Model.ListMasterItemMenus.Where(x => x.MasterCategoryMenus.MasterCategoryMenusName == "BREAKFAST"))
+                    {
+                        <div class="col-lg-6">
+                            <div class="single-menu-product mb-30">
+                                <div class="menu-product-img">
+                                    <img alt="" src="~/Admin/Images/@item.MasterItemMenuImageUrl">
+                                </div>
+                                <div class="menu-product-content">
+                                    <div class="menu-title-price">
+                                        <div class="menu-title">
+                                            <h4>
+                                                @Html.ActionLink(item.MasterItemMenuTitle, "ItemDetails", "Home", new { id = item.MasterItemMenusId }, null)
+                                            </h4>
+                                        </div>
+                                        <div class="menu-price">
+                                            <span>$@item.MasterItemMenuPrice</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div id="tab3" class="tab-pane">
+                <div class="row">
+                    @foreach (var item in Model.ListMasterItemMenus.Where(x => x.MasterCategoryMenus.MasterCategoryMenusName == "LUNCH"))
+                    {
+                        <div class="col-lg-6">
+                            <div class="single-menu-product mb-30">
+                                <div class="menu-product-img">
+                                    <img alt="" src="~/Admin/Images/@item.MasterItemMenuImageUrl">
+                                </div>
+                                <div class="menu-product-content">
+                                    <div class="menu-title-price">
+                                        <div class="menu-title">
+                                            <h4>
+                                                @Html.ActionLink(item.MasterItemMenuTitle, "ItemDetails", "Home", new { id = item.MasterItemMenusId }, null)
+                                            </h4>
+                                        </div>
+                                        <div class="menu-price">
+                                            <span>$@item.MasterItemMenuPrice</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div id="tab4" class="tab-pane">
+                <div class="row">
+                    @foreach (var item in Model.ListMasterItemMenus.Where(x => x.MasterCategoryMenus.MasterCategoryMenusName == "DINNER"))
+                    {
+                        <div class="col-lg-6">
+                            <div class="single-menu-product mb-30">
+                                <div class="menu-product-img">
+                                    <img alt="" src="~/Admin/Images/@item.MasterItemMenuImageUrl">
+                                </div>
+                                <div class="menu-product-content">
+                                    <div class="menu-title-price">
+                                        <div class="menu-title">
+                                            <h4>
+                                                @Html.ActionLink(item.MasterItemMenuTitle, "ItemDetails", "Home", new { id = item.MasterItemMenusId }, null)
+                                            </h4>
+                                        </div>
+                                        <div class="menu-price">
+                                            <span>$@item.MasterItemMenuPrice</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div id="tab5" class="tab-pane">
+                <div class="row">
+                    @foreach (var item in Model.ListMasterItemMenus.Where(x => x.MasterCategoryMenus.MasterCategoryMenusName == "PARTY"))
+                    {
+                        <div class="col-lg-6">
+                            <div class="single-menu-product mb-30">
+                                <div class="menu-product-img">
+                                    <img alt="" src="~/Admin/Images/@item.MasterItemMenuImageUrl">
+                                </div>
+                                <div class="menu-product-content">
+                                    <div class="menu-title-price">
+                                        <div class="menu-title">
+                                            <h4>
+                                                @Html.ActionLink(item.MasterItemMenuTitle, "ItemDetails", "Home", new { id = item.MasterItemMenusId }, null)
+                                            </h4>
+                                        </div>
+                                        <div class="menu-price">
+                                            <span>$@item.MasterItemMenuPrice</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div id="tab6" class="tab-pane">
+                <div class="row">
+                    @foreach (var item in Model.ListMasterItemMenus.Where(x => x.MasterCategoryMenus.MasterCategoryMenusName == "COFFEE"))
+                    {
+                        <div class="col-lg-6">
+                            <div class="single-menu-product mb-30">
+                                <div class="menu-product-img">
+                                    <img alt="" src="~/Admin/Images/@item.MasterItemMenuImageUrl">
+                                </div>
+                                <div class="menu-product-content">
+                                    <div class="menu-title-price">
+                                        <div class="menu-title">
+                                            <h4>
+                                                @Html.ActionLink(item.MasterItemMenuTitle, "ItemDetails", "Home", new { id = item.MasterItemMenusId }, null)
+                                            </h4>
+                                        </div>
+                                        <div class="menu-price">
+                                            <span>$@item.MasterItemMenuPrice</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="brand-logo-area ptb-100">
+    <div class="container">
+        <div class="brand-logo-active owl-carousel">
+            @foreach (var item in Model.ListMasterPartners)
+            {
+                <div class="single-brand-logo">
+                    <img alt="" src="~/Admin/Images/@item.MasterPartnersLogoImageUrl">
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+

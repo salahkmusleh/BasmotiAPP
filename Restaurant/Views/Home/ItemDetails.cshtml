@@ -1,0 +1,81 @@
+﻿@{
+    ViewData["Title"] = "ItemDetails";
+}
+
+<div class="item-details-container">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-8">
+                <div class="card item-card">
+                    <div class="blog-img">
+                        <a href="#">
+                            <img src="~/Admin/Images/@Model.MasterItemMenus.MasterItemMenuImageUrl" alt="Item Image" class="item-image">
+                        </a>
+                    
+                    </div>
+
+                    <div class="card-body">
+                        <h2 class="item-title">@Model.MasterItemMenus.MasterItemMenuTitle</h2>
+                        <blockquote class="important-title">
+                            <h4>@Model.MasterItemMenus.MasterItemMenuBreef</h4>
+                        </blockquote>
+                        <p class="item-description">@Model.MasterItemMenus.MasterItemMenuDesc</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .item-details-container {
+        margin-top: 100px;
+    }
+
+    .item-card {
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        margin-bottom: 30px;
+    }
+
+    .blog-img {
+        position: relative;
+        text-align: center;
+    }
+
+    .item-image {
+        width: 100%;
+        height: auto;
+        border-bottom: 3px solid #ddd;
+    }
+
+    .blogpost-time-date .date {
+        font-size: 12px;
+        color: #777;
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+    }
+
+    .item-title {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+
+    .important-title h4 {
+        font-style: italic;
+        font-size: 1.2rem;
+        color: #333;
+    }
+
+    .item-description {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #555;
+        margin-top: 15px;
+    }
+
+
+</style>

@@ -1,0 +1,106 @@
+﻿@{
+    ViewData["Title"] = "About";
+}
+
+
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Basmoti - Restaurant Bootstrap 5 Template</title>
+    <meta name="description" content="">
+    <meta name="robots" content="noindex, follow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.png">
+
+    <!-- all css here -->
+    <link rel="stylesheet" href="~/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/assets/css/icons.css">
+    <link rel="stylesheet" href="~/assets/css/plugins.css">
+    <link rel="stylesheet" href="~/assets/css/style.css">
+    <link rel="stylesheet" href="~/assets/css/responsive.css">
+    <script src="assets/js/vendor/modernizr-3.11.7.min.js"></script>
+</head>
+<body>
+    <!-- header start -->
+
+    <div class="about-area ptb-95">
+        <div class="container">
+            <div class="row d-flex align-items-center">
+                <div class="col-lg-6">
+                    <div class="about-content pr-30">
+                        <h2>@Model.SystemSettings.SystemSettingWelcomeNoteTitle </h2>
+                        <h3> @Model.SystemSettings.SystemSettingWelcomeNoteBreef </h3>
+                        <div class="about-peragraph">
+                            <p>@Model.SystemSettings.SystemSettingWelcomeNoteDesc</p>
+                            <div class="default-btn-style mt-35">
+                                <a href="#">read more</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-img">
+                        <img src="@Url.Content("~/Admin/Images/" + Model.SystemSettings.SystemSettingWelcomeNoteImageUrl)" alt="testi 1" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="services-area pt-100 pb-70 gray-bg">
+        <div class="container">
+            <div class="section-title text-center mb-50">
+                <h2>Our Services</h2>
+                <p> Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim nostrud exercitation ullamco laboris nisi.</p>
+            </div>
+            <div class="row">
+                
+                        @foreach (var item in Model.ListMasterServices)
+                        {
+                    <div class="col-lg-4 col-md-4 col-sm-6 col-12">
+                        <div class="single-service text-center mb-30">
+                            <img src="@Url.Content("~/Admin/Images/" + item.MasterServicesImage)" alt="testi 1" />
+                            <h3>@item.MasterServicesTitle</h3>
+                            <p> @item.MasterServicesDesc</p>
+                        </div>
+                    </div>
+                        }
+                       
+            
+            </div>
+        </div>
+    </div>
+
+
+
+   
+
+            <div class="container">
+                <div class="copyright text-center">
+                    <p>Copyright © <a href="#">Basmoti</a>. All Right Reserved.</p>
+                </div>
+            </div>
+    
+
+
+
+
+
+
+    <!-- all js here -->
+    <script src="~/assets/js/vendor/jquery-v1.12.4.min.js"></script>
+    <script src="~/assets/js/popper.js"></script>
+    <script src="~/assets/js/bootstrap.min.js"></script>
+    <script src="~/assets/js/ajax-mail.js"></script>
+    <script src="~/assets/js/plugins.js"></script>
+    <script src="~/assets/js/main.js"></script>
+</body>
+
+<!-- Mirrored from htmldemo.hasthemes.com/basmoti/basmoti/about-us.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 21 Jul 2021 11:16:39 GMT -->
+</html>

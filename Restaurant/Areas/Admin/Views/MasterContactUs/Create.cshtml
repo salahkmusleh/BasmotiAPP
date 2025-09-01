@@ -1,0 +1,75 @@
+﻿@model Restaurant.Models.MasterContactUs
+
+@{
+    ViewData["Title"] = "Create Master Contact Us";
+}
+
+<h4>Create Master Contact Us</h4>
+<hr />
+
+<nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a asp-action="Index">Index</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+            Create
+        </li>
+    </ol>
+</nav>
+
+<div class="card">
+    <div class="card-body">
+        <br />
+        <form asp-action="Create">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label asp-for="MasterContactUsTitle" class="form-label"></label>
+                    <input asp-for="MasterContactUsTitle" class="form-control" />
+                    <span asp-validation-for="MasterContactUsTitle" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="MasterContactUsBreef" class="form-label"></label>
+                    <input asp-for="MasterContactUsBreef" class="form-control" />
+                    <span asp-validation-for="MasterContactUsBreef" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label asp-for="MasterContactUsLocation" class="form-label"></label>
+                    <input asp-for="MasterContactUsLocation" class="form-control" />
+                    <span asp-validation-for="MasterContactUsLocation" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="MasterContactUsPhone" class="form-label"></label>
+                    <input asp-for="MasterContactUsPhone" class="form-control" />
+                    <span asp-validation-for="MasterContactUsPhone" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label asp-for="MasterContactUsEmail" class="form-label"></label>
+                    <input asp-for="MasterContactUsEmail" class="form-control" />
+                    <span asp-validation-for="MasterContactUsEmail" class="text-danger"></span>
+                    </br>
+                </div>
+
+    
+
+      
+
+            <div class="d-flex justify-content-start">
+                <input type="submit" value="Create" class="btn btn-primary me-2" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
